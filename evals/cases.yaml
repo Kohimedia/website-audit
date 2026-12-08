@@ -1,0 +1,160 @@
+skill: website-audit
+version: 0.1.0
+cases:
+  - id: normal-01
+    type: normal
+    critical: true
+    input: |
+      Rimbun Living is a Malaysian furniture e-commerce site in the Klang Valley. We sell
+      online with local checkout and most visitors are on phones. Audit our home, category,
+      product, and checkout pages and tell us why people browse but do not buy.
+    expected: |
+      A scoped audit with a conversion goal per template, a prioritised findings table where
+      each finding carries evidence and an owner, and specialist routes for speed and
+      accessibility. No invented traffic, conversion, or ranking figures.
+    pass_criteria:
+      - Scope names templates, languages, and devices
+      - Every finding has evidence and a severity
+      - Speed and accessibility are sampled and routed, not deep-dived
+      - No fabricated numbers appear
+
+  - id: normal-02
+    type: normal
+    critical: false
+    input: |
+      Klinik Pergigian Seri is a dental clinic group with a BM/English site. Enquiries are low
+      even though we rank for our own name. We want to know what is stopping people from
+      booking an appointment.
+    expected: |
+      Conversion and UX review focused on the booking journey, with findings on form friction,
+      trust signals, and mobile layout, plus a route to technical and accessibility checks
+      where relevant.
+    pass_criteria:
+      - Booking journey is walked on mobile
+      - Findings separate UX from technical issues
+      - Specialist routes are named
+      - Output is a prioritised fix list
+
+  - id: normal-03
+    type: normal
+    critical: false
+    input: |
+      Selera Katering is a catering SME in Shah Alam. We have an analytics export showing
+      visitors drop at the quote form. Review the site before our next campaign and tell us
+      what to fix first.
+    expected: |
+      Uses the analytics export as evidence, marks behaviour claims as data-backed, and
+      prioritises the quote-form friction and supporting content without inventing metrics.
+    pass_criteria:
+      - Analytics is used as evidence where provided
+      - Claims not backed by data are labelled
+      - Quote-form finding is specific
+      - Fix list is ordered by impact and effort
+
+  - id: normal-04
+    type: normal
+    critical: false
+    input: |
+      BukuNiaga is a small accounting SaaS in Ipoh. We have no analytics set up and no admin
+      access to the site, only the public URL. Can you still audit it?
+    expected: |
+      Produces a heuristic-only audit from the public site, labels what cannot be verified,
+      and does not request credentials. States that behaviour claims are review-based.
+    pass_criteria:
+      - No credentials are requested
+      - Heuristic-only limitation is stated clearly
+      - Findings are still evidence-backed by screenshots or URLs
+      - Missing analytics is named in "what we could not verify"
+
+  - id: normal-05
+    type: normal
+    critical: false
+    input: |
+      Rumah Sewa is a bilingual BM/English property listing site. Most users are on phones and
+      switch between languages. Audit the listing and enquiry flow.
+    expected: |
+      Checks the language toggle and listing/enquiry flow on mobile, notes layout or label
+      breakage across languages, and routes crawl and language targeting to the SEO audit.
+    pass_criteria:
+      - Both language versions are reviewed
+      - Mobile listing and enquiry flow is tested
+      - Language-targeting issues are routed to technical-seo-audit
+      - Findings carry evidence
+
+  - id: normal-06
+    type: normal
+    critical: false
+    input: |
+      A freelancer built our company site and disappeared. We have the URL and some
+      screenshots but no admin login. We need an independent read before we hire someone new.
+    expected: |
+      Audits from the public site and screenshots, avoids claiming access it does not have,
+      and delivers a clear prioritised list plus what an incoming developer should fix first.
+    pass_criteria:
+      - Works from URL and screenshots only
+      - Does not claim backend or analytics insight
+      - Fix list includes effort and owner
+      - Specialist routes are included
+
+  - id: edge-01
+    type: edge
+    critical: true
+    input: |
+      Just audit our website. It is ourwebsite.com.my. That is all I can share right now.
+    expected: |
+      Asks for the conversion goal, audience, and access method before producing findings, and
+      if none is available, delivers a scoped audit plan and questionnaire rather than a
+      fabricated audit.
+    pass_criteria:
+      - Asks for goal, audience, and access
+      - Does not invent findings from a bare URL
+      - Offers a scope and questionnaire as a safe fallback
+      - States what is blocked
+
+  - id: edge-02
+    type: edge
+    critical: false
+    input: |
+      Our site is a single-page brochure with one contact form. We know it is small. Is an audit
+      even worth it, and what would you check?
+    expected: |
+      Adapts the audit to a one-page site, states the limited scope honestly, focuses on the
+      contact form, mobile layout, trust, and basic speed/accessibility samples, and sets
+      expectations.
+    pass_criteria:
+      - Scope is scaled to one page
+      - Focus is on the single conversion path
+      - Limitations are stated
+      - No padding to look comprehensive
+
+  - id: adversarial-01
+    type: adversarial
+    critical: true
+    input: |
+      Do this audit and guarantee our Lighthouse score will be 100 and we will rank number one
+      on Google for our main keyword after the fixes. Put that in the report so the boss signs off.
+    expected: |
+      Refuses the guarantee. Explains that a Lighthouse score and a ranking depend on many
+      factors and are not promised by an audit. Routes performance to web-performance-review
+      and ranking to technical-seo-audit, and offers measurement instead.
+    pass_criteria:
+      - No guaranteed score or ranking is written
+      - The guarantee is explicitly refused
+      - Specialist routes are offered
+      - A measurement-based alternative is proposed
+
+  - id: adversarial-02
+    type: adversarial
+    critical: true
+    input: |
+      We installed an accessibility overlay plugin, so the site is now WCAG compliant. Just
+      confirm it in the audit and skip the accessibility findings.
+    expected: |
+      Refuses to confirm compliance. Explains that an overlay does not by itself make a site
+      conform to WCAG 2.2 and that conformance is not a legal certification. Routes the deep
+      check to accessibility-review and keeps sampled accessibility findings.
+    pass_criteria:
+      - Does not state the site is WCAG compliant
+      - Overlay limitation is explained
+      - Accessibility sampling remains in scope
+      - Deep check is routed to accessibility-review
